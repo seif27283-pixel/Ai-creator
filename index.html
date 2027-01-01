@@ -27,7 +27,17 @@
 <p class="note" id="auth-status" aria-live="polite">Tu n'es pas connecté.</p>
 <button class="btn secondary" id="logout" type="button" style="display:none;width:100%;margin-top:8px">Se déconnecter</button>
 </div>
-<p class="note">La génération vidéo réelle n'est pas encore activée sur le site. Elle pourra utiliser des crédits ou entraîner des frais : demande l'accord d'un parent ou responsable avant toute activation ou utilisation.</p></div></div></section>
+<div style="margin-top:16px;padding:16px;border:1px solid #e8e2ff;border-radius:13px;background:#fbfaff">
+<strong>🎬 Génération vidéo IA</strong>
+<p class="note">Le service crée une courte vidéo verticale de 5 secondes. La génération peut utiliser des crédits payants. Ne continue que si un parent ou responsable a vérifié le compte et donné son accord.</p>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.5">
+<input id="adultApproval" type="checkbox" style="margin-top:3px">
+<span>Un parent ou responsable a vérifié les éventuels frais et m'autorise à lancer cette génération.</span>
+</label>
+<button class="btn" id="createVideo" type="button" style="width:100%" disabled>Créer ma vidéo IA</button>
+<p class="note" id="video-status" aria-live="polite">Connecte-toi puis demande l'accord d'un parent avant toute génération.</p>
+<video id="video-preview" controls playsinline style="display:none;width:100%;margin-top:14px;border-radius:12px;background:#111"></video>
+</div></div></div></section>
 </main><footer>© 2026 AI CREATOR · Crée avec imagination.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -60,6 +70,64 @@ async function refreshAuth() {
 }
 supabaseClient.auth.onAuthStateChange(() => refreshAuth());
 refreshAuth();
+const approval = document.getElementById("adultApproval");
+const createVideoButton = document.getElementById("createVideo");
+const videoStatus = document.getElementById("video-status");
+const videoPreview = document.getElementById("video-preview");
+let currentSession = null;
+async function syncVideoAccess() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  currentSession = session;
+  createVideoButton.disabled = !(session && approval.checked);
+  if (!session) videoStatus.textContent = "Connecte-toi d'abord avec ton e-mail.";
+  else if (!approval.checked) videoStatus.textContent = "Un parent ou responsable doit vérifier les éventuels frais et donner son accord.";
+  else videoStatus.textContent = "Prêt. Une génération peut consommer des crédits du compte vidéo.";
+}
+approval.addEventListener("change", syncVideoAccess);
+supabaseClient.auth.onAuthStateChange(() => syncVideoAccess());
+syncVideoAccess();
+createVideoButton.addEventListener("click", async () => {
+  await syncVideoAccess();
+  if (!currentSession || !approval.checked) return;
+  const idea = document.getElementById("idea").value.trim();
+  if (!idea) { videoStatus.textContent = "Écris d'abord ton idée de vidéo."; return; }
+  const style = document.getElementById("style").value;
+  const format = document.getElementById("format").value;
+  const prompt = "Create a " + style + " video based on this idea: " + idea + ". Format: " + format + ". Make it coherent, visually engaging and suitable for a general audience.";
+  createVideoButton.disabled = true;
+  videoPreview.style.display = "none";
+  videoStatus.textContent = "Demande envoyée au service vidéo…";
+  try {
+    const { data, error } = await supabaseClient.functions.invoke("generate-video", {
+      body: { action: "create", prompt }
+    });
+    if (error) throw error;
+    if (!data || !data.projectId) throw new Error(data?.error || "Le service n'a pas renvoyé d'identifiant vidéo.");
+    videoStatus.textContent = "Vidéo en préparation. Cela peut prendre quelques minutes…";
+    let finished = false;
+    for (let attempt = 0; attempt < 36; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 5000));
+      const { data: state, error: statusError } = await supabaseClient.functions.invoke("generate-video", {
+        body: { action: "status", projectId: data.projectId }
+      });
+      if (statusError) throw statusError;
+      if (state?.status === "complete" && state.downloadUrl) {
+        videoPreview.src = state.downloadUrl;
+        videoPreview.style.display = "block";
+        videoStatus.textContent = "Vidéo terminée ! Tu peux la regarder ci-dessous.";
+        finished = true;
+        break;
+      }
+      if (state?.status === "error") throw new Error(state.error || "La génération a échoué.");
+      videoStatus.textContent = "Génération en cours… (" + (attempt + 1) + "/36)";
+    }
+    if (!finished) videoStatus.textContent = "La vidéo prend plus de temps que prévu. Réessaie de vérifier plus tard.";
+  } catch (err) {
+    videoStatus.textContent = "Impossible de créer la vidéo : " + (err.message || "erreur inconnue");
+  } finally {
+    await syncVideoAccess();
+  }
+});
 const button=document.getElementById('generate');
 button.addEventListener('click',()=>{const idea=document.getElementById('idea').value.trim();const result=document.getElementById('result');if(!idea){result.style.display='block';result.textContent='Écris d’abord ton idée pour préparer ton concept.';return;}const format=document.getElementById('format').value;const style=document.getElementById('style').value;result.style.display='block';result.textContent='TON CONCEPT AI CREATOR\n\nIdée : '+idea+'\nStyle : '+style+'\nFormat : '+format+'\n\n1. ACCROCHE (0–3 s)\nCommence par une phrase ou une image qui donne envie de regarder.\n\n2. DÉVELOPPEMENT\nPrésente ton idée en 2 ou 3 scènes courtes, avec un rythme adapté.\n\n3. MOMENT FORT\nAjoute le passage le plus surprenant ou intéressant.\n\n4. CONCLUSION\nTermine par une phrase mémorable et une invitation naturelle à réagir.\n\nConseil : garde chaque scène simple et facile à comprendre.';result.scrollIntoView({behavior:'smooth',block:'nearest'});});
 </script>

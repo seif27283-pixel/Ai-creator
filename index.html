@@ -105,21 +105,31 @@ createVideoButton.addEventListener("click", async () => {
     if (!data || !data.projectId) throw new Error(data?.error || "Le service n'a pas renvoyé d'identifiant vidéo.");
     videoStatus.textContent = "Vidéo en préparation. Cela peut prendre quelques minutes…";
     let finished = false;
-    for (let attempt = 0; attempt < 36; attempt++) {
+    let activeProvider = data.provider || "magichour";
+    let activeProjectId = data.projectId;
+    for (let attempt = 0; attempt < 60; attempt++) {
       await new Promise(resolve => setTimeout(resolve, 5000));
       const { data: state, error: statusError } = await supabaseClient.functions.invoke("generate-video", {
-        body: { action: "status", projectId: data.projectId }
+        body: { action: "status", provider: activeProvider, projectId: activeProjectId }
       });
       if (statusError) throw statusError;
+      if (state?.status === "error") throw new Error(state.error || "La génération a échoué.");
+      if (state?.provider === "json2video" && state?.projectId && activeProvider !== "json2video") {
+        activeProvider = "json2video";
+        activeProjectId = state.projectId;
+        videoStatus.textContent = "Vidéo générée ! Assemblage final par JSON2Video…";
+        continue;
+      }
       if (state?.status === "complete" && state.downloadUrl) {
         videoPreview.src = state.downloadUrl;
         videoPreview.style.display = "block";
-        videoStatus.textContent = "Vidéo terminée ! Tu peux la regarder ci-dessous.";
+        videoStatus.textContent = "Vidéo terminée et assemblée ! Tu peux la regarder ci-dessous.";
         finished = true;
         break;
       }
-      if (state?.status === "error") throw new Error(state.error || "La génération a échoué.");
-      videoStatus.textContent = "Génération en cours… (" + (attempt + 1) + "/36)";
+      videoStatus.textContent = activeProvider === "json2video"
+        ? "Assemblage JSON2Video en cours… (" + (attempt + 1) + "/60)"
+        : "Génération Magic Hour en cours… (" + (attempt + 1) + "/60)";
     }
     if (!finished) videoStatus.textContent = "La vidéo prend plus de temps que prévu. Réessaie de vérifier plus tard.";
   } catch (err) {

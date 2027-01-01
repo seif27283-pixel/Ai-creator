@@ -9,7 +9,7 @@
 <style>
 :root{--ink:#171923;--muted:#6b7280;--line:#eceef2;--purple:#7357ff;--pink:#b34cff;--bg:#f8f8fc}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:white}a{color:inherit;text-decoration:none}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1120px;padding:0 24px;margin:auto}.brand{font-weight:850;font-size:21px;letter-spacing:-.8px}.brand span{color:var(--purple)}.navlinks{display:flex;gap:28px;color:#555b68;font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 19px;font-weight:700;cursor:pointer;background:var(--purple);color:white;box-shadow:0 8px 24px #7357ff30}.btn:hover{filter:brightness(.96);transform:translateY(-1px)}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}.hero{background:radial-gradient(ellipse at 50% 0%,#eeeaff 0%,#fff 58%);padding:76px 24px 70px;text-align:center}.pill{display:inline-block;background:#fff;border:1px solid #e8e2ff;color:#684ce9;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:750}.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.04;letter-spacing:-3.5px;max-width:800px;margin:22px auto 16px}.gradient{background:linear-gradient(90deg,#7357ff,#c04dce);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:590px;margin:0 auto 28px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.preview{max-width:850px;margin:54px auto 0;background:#fff;border:1px solid #e9e9f1;border-radius:22px;padding:15px;box-shadow:0 25px 80px #30205d16;text-align:left}.previewtop{display:flex;align-items:center;gap:7px;padding:4px 5px 15px;color:#8a8e99;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#dedfe6}.mock{background:linear-gradient(135deg,#17152b,#443080 58%,#a55de0);border-radius:15px;min-height:235px;display:grid;place-items:center;color:white;text-align:center;padding:25px}.mock strong{font-size:clamp(25px,4vw,40px);letter-spacing:-1.5px}.mock small{display:block;color:#e5dcff;margin-top:9px}.section{max-width:1080px;margin:auto;padding:74px 24px}.eyebrow{text-align:center;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:1.5px}.section h2{text-align:center;font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:10px 0 12px}.sub{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:580px;line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{border:1px solid var(--line);border-radius:17px;padding:24px;background:white}.ico{width:42px;height:42px;border-radius:12px;background:#f0edff;color:var(--purple);display:grid;place-items:center;font-size:20px}.card h3{margin:18px 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}.studio{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tool{max-width:680px;margin:30px auto 0;background:white;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 15px 50px #2020440a}.field{display:block;font-size:13px;font-weight:750;margin:15px 0 8px}.input,select,textarea{width:100%;border:1px solid #e3e5ec;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}textarea{min-height:95px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.result{display:none;margin-top:17px;padding:16px;border-radius:12px;background:#f5f2ff;color:#38304f;line-height:1.6;white-space:pre-wrap;font-size:14px}.note{font-size:12px;color:#858995;margin-top:12px;line-height:1.5}footer{padding:30px 24px;text-align:center;color:#8b8e99;font-size:13px}@media(max-width:700px){.navlinks{display:none}.hero{padding-top:55px}.hero h1{letter-spacing:-2px}.cards{grid-template-columns:1fr}.two{grid-template-columns:1fr}.section{padding:55px 20px}.preview{margin-top:38px}}
-body:not(.authenticated) > header,body:not(.authenticated) > main,body:not(.authenticated) > footer{display:none!important}
+body:not(.authenticated) > header,body:not(.authenticated) > footer{display:none!important}body:not(.authenticated) > main{display:block!important}
 </style>
 </head>
 <body>
@@ -40,4 +40,203 @@ body:not(.authenticated) > header,body:not(.authenticated) > main,body:not(.auth
 <p class="note" id="auth-status" aria-live="polite">Tu n'es pas connecté.</p>
 <div id="profile-badge" style="display:none;margin-top:10px;padding:10px;background:#f5f2ff;border-radius:10px;font-weight:700"></div>
 <button class="btn secondary" id="logout" type="button" style="display:none;width:100%;margin-top:8px">Se déconnecter</button>
-</div>
+</div></div>
+<div style="margin-top:16px;padding:16px;border:1px solid #e8e2ff;border-radius:13px;background:#fbfaff">
+<strong>🎬 Génération vidéo IA</strong>
+<p class="note">Le service crée une courte vidéo verticale de 5 secondes. La génération peut utiliser des crédits payants. Ne continue que si un parent ou responsable a vérifié le compte et donné son accord.</p>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:13px;line-height:1.5">
+<input id="adultApproval" type="checkbox" style="margin-top:3px">
+<span>Un parent ou responsable a vérifié les éventuels frais et m'autorise à lancer cette génération.</span>
+</label>
+<button class="btn secondary" id="checkConfig" type="button" style="width:100%;margin-bottom:9px">Vérifier gratuitement la configuration</button>
+<p class="note" id="diagnostic-status" aria-live="polite">Ce contrôle ne crée aucune vidéo et ne dépense aucun crédit.</p>
+<button class="btn" id="createVideo" type="button" style="width:100%" disabled>Créer ma vidéo IA</button>
+<p class="note" id="video-status" aria-live="polite">Connecte-toi puis demande l'accord d'un parent avant toute génération.</p>
+<video id="video-preview" controls playsinline style="display:none;width:100%;margin-top:14px;border-radius:12px;background:#111"></video>
+</div></div></div></section>
+</main><footer>© 2026 AI CREATOR · Crée avec imagination.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zbdeqcuismfhibwpbrgd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ys0o4IEEV2aJncljng0r3w_C9g2hZ6l";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const authStatus = document.getElementById("auth-status");
+const loginButton = document.getElementById("login");
+const signupButton = document.getElementById("signup");
+const logoutButton = document.getElementById("logout");
+const profileBadge = document.getElementById("profile-badge");
+let selectedAvatar = "Felix";
+document.querySelectorAll(".avatar-choice").forEach(choice => {
+  choice.addEventListener("click", () => {
+    selectedAvatar = choice.dataset.seed;
+    document.querySelectorAll(".avatar-choice").forEach(item => {
+      const active = item === choice;
+      item.style.borderColor = active ? "#7357ff" : "#eceef2";
+      item.style.background = active ? "#f0edff" : "white";
+      item.setAttribute("aria-pressed", String(active));
+    });
+  });
+});
+signupButton.addEventListener("click", async () => {
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  if (username.length < 2) { authStatus.textContent = "Choisis un pseudo d'au moins 2 caractères."; return; }
+  if (!email) { authStatus.textContent = "Entre ton adresse e-mail."; return; }
+  if (password.length < 8) { authStatus.textContent = "Le mot de passe doit contenir au moins 8 caractères."; return; }
+  signupButton.disabled = true;
+  authStatus.textContent = "Création de ton compte...";
+  const { data, error } = await supabaseClient.auth.signUp({
+    email, password,
+    options: {
+      data: { username, avatar_seed: selectedAvatar },
+      emailRedirectTo: "https://seif27283-pixel.github.io/Ai-creator/"
+    }
+  });
+  authStatus.textContent = error ? "Erreur : " + error.message :
+    (data.session ? "Compte créé ! Bienvenue 🎉" : "Compte créé ! Confirme ton adresse e-mail : tu arriveras automatiquement dans ton espace.");
+  signupButton.disabled = false;
+  await refreshAuth();
+});
+loginButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  if (!email) { authStatus.textContent = "Entre ton adresse e-mail."; return; }
+  loginButton.disabled = true;
+  authStatus.textContent = "Envoi du lien de connexion...";
+  const { error } = await supabaseClient.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: "https://seif27283-pixel.github.io/Ai-creator/" }
+  });
+  authStatus.textContent = error ? "Erreur : " + error.message : "Lien envoyé ! Ouvre l'e-mail reçu pour te connecter.";
+  loginButton.disabled = false;
+});
+logoutButton.addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+});
+async function refreshAuth() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session) {
+    const meta = session.user.user_metadata || {};
+    const avatar = meta.avatar_seed || "Felix";
+    const username = meta.username || session.user.email;
+    authStatus.textContent = "Connecté à ton compte AI CREATOR.";
+    profileBadge.innerHTML = `<img src="https://api.dicebear.com/9.x/fun-emoji/svg?seed=${encodeURIComponent(avatar)}" alt="" style="width:38px;height:38px;vertical-align:middle;border-radius:50%;background:#f4efff;margin-right:9px">` + username;
+    profileBadge.style.display = "block";
+    document.body.classList.add("authenticated");
+    document.getElementById("account-panel").style.display = "none";
+    document.getElementById("account-widget").style.display = "flex";
+    document.getElementById("top-avatar").src = "https://api.dicebear.com/9.x/fun-emoji/svg?seed=" + encodeURIComponent(avatar);
+    document.getElementById("top-username").textContent = username;
+  } else {
+    authStatus.textContent = "Tu n'es pas connecté.";
+    profileBadge.style.display = "none";
+    document.body.classList.remove("authenticated");
+    document.getElementById("account-panel").style.display = "flex";
+    document.getElementById("account-widget").style.display = "none";
+  }
+  loginButton.style.display = session ? "none" : "block";
+  signupButton.style.display = session ? "none" : "block";
+  logoutButton.style.display = session ? "block" : "none";
+}
+let settingsAvatar="Mochi";
+const avatarSeeds=["Mochi","Bubbles","Pickles","Noodle","Waffles","Pudding","Ziggy","Muffin","Pixel","Bean","Sprout","Tofu"];
+document.getElementById("settings-open").addEventListener("click",async()=>{const {data:{user}}=await supabaseClient.auth.getUser();const meta=user?.user_metadata||{};document.getElementById("edit-username").value=meta.username||"";settingsAvatar=meta.avatar_seed||"Mochi";const holder=document.getElementById("settings-avatars");holder.innerHTML=avatarSeeds.map(seed=>'<button type="button" data-seed="'+seed+'" style="border:2px solid '+(seed===settingsAvatar?'#7357ff':'#eceef2')+';background:white;border-radius:12px;padding:5px"><img alt="" src="https://api.dicebear.com/9.x/fun-emoji/svg?seed='+seed+'" style="width:100%;display:block"></button>').join("");holder.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{settingsAvatar=btn.dataset.seed;holder.querySelectorAll("button").forEach(b=>b.style.borderColor=b===btn?"#7357ff":"#eceef2");}));document.getElementById("settings-panel").style.display="flex";});
+document.getElementById("settings-close").addEventListener("click",()=>document.getElementById("settings-panel").style.display="none");
+document.getElementById("settings-save").addEventListener("click",async()=>{const username=document.getElementById("edit-username").value.trim(),status=document.getElementById("settings-status");if(username.length<2){status.textContent="Le pseudo doit contenir au moins 2 caractères.";return;}const {error}=await supabaseClient.auth.updateUser({data:{username,avatar_seed:settingsAvatar}});status.textContent=error?"Erreur : "+error.message:"Profil mis à jour !";if(!error){await refreshAuth();document.getElementById("settings-panel").style.display="none";}});
+supabaseClient.auth.onAuthStateChange(() => refreshAuth());
+refreshAuth();
+const diagnosticButton = document.getElementById("checkConfig");
+const diagnosticStatus = document.getElementById("diagnostic-status");
+diagnosticButton.addEventListener("click", async () => {
+  diagnosticButton.disabled = true;
+  diagnosticStatus.textContent = "Vérification en cours…";
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) throw new Error("Connecte-toi d'abord avec ton e-mail.");
+    const { data, error } = await supabaseClient.functions.invoke("generate-video", {
+      body: { action: "diagnostics" }
+    });
+    if (error) throw error;
+    if (!data || data.status !== "ok") throw new Error(data?.error || "Réponse de diagnostic invalide.");
+    diagnosticStatus.textContent =
+      "Fonction Supabase : OK\\nMagic Hour : " + (data.magicHourSecretConfigured ? "clé présente" : "clé manquante") +
+      "\\nJSON2Video : " + (data.json2videoSecretConfigured ? "clé présente" : "clé manquante") +
+      "\\nAucun appel payant effectué. Aucun crédit dépensé.";
+  } catch (err) {
+    diagnosticStatus.textContent = "Vérification impossible : " + (err.message || "erreur inconnue");
+  } finally {
+    diagnosticButton.disabled = false;
+  }
+});
+const approval = document.getElementById("adultApproval");
+const createVideoButton = document.getElementById("createVideo");
+const videoStatus = document.getElementById("video-status");
+const videoPreview = document.getElementById("video-preview");
+let currentSession = null;
+async function syncVideoAccess() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  currentSession = session;
+  createVideoButton.disabled = !(session && approval.checked);
+  if (!session) videoStatus.textContent = "Connecte-toi d'abord avec ton e-mail.";
+  else if (!approval.checked) videoStatus.textContent = "Un parent ou responsable doit vérifier les éventuels frais et donner son accord.";
+  else videoStatus.textContent = "Prêt. Une génération peut consommer des crédits du compte vidéo.";
+}
+approval.addEventListener("change", syncVideoAccess);
+supabaseClient.auth.onAuthStateChange(() => syncVideoAccess());
+syncVideoAccess();
+createVideoButton.addEventListener("click", async () => {
+  await syncVideoAccess();
+  if (!currentSession || !approval.checked) return;
+  const idea = document.getElementById("idea").value.trim();
+  if (!idea) { videoStatus.textContent = "Écris d'abord ton idée de vidéo."; return; }
+  const style = document.getElementById("style").value;
+  const format = document.getElementById("format").value;
+  const prompt = "Create a " + style + " video based on this idea: " + idea + ". Format: " + format + ". Make it coherent, visually engaging and suitable for a general audience.";
+  createVideoButton.disabled = true;
+  videoPreview.style.display = "none";
+  videoStatus.textContent = "Demande envoyée au service vidéo…";
+  try {
+    const { data, error } = await supabaseClient.functions.invoke("generate-video", {
+      body: { action: "create", prompt }
+    });
+    if (error) throw error;
+    if (!data || !data.projectId) throw new Error(data?.error || "Le service n'a pas renvoyé d'identifiant vidéo.");
+    videoStatus.textContent = "Vidéo en préparation. Cela peut prendre quelques minutes…";
+    let finished = false;
+    let activeProvider = data.provider || "magichour";
+    let activeProjectId = data.projectId;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 5000));
+      const { data: state, error: statusError } = await supabaseClient.functions.invoke("generate-video", {
+        body: { action: "status", provider: activeProvider, projectId: activeProjectId }
+      });
+      if (statusError) throw statusError;
+      if (state?.status === "error") throw new Error(state.error || "La génération a échoué.");
+      if (state?.provider === "json2video" && state?.projectId && activeProvider !== "json2video") {
+        activeProvider = "json2video";
+        activeProjectId = state.projectId;
+        videoStatus.textContent = "Vidéo générée ! Assemblage final par JSON2Video…";
+        continue;
+      }
+      if (state?.status === "complete" && state.downloadUrl) {
+        videoPreview.src = state.downloadUrl;
+        videoPreview.style.display = "block";
+        videoStatus.textContent = "Vidéo terminée et assemblée ! Tu peux la regarder ci-dessous.";
+        finished = true;
+        break;
+      }
+      videoStatus.textContent = activeProvider === "json2video"
+        ? "Assemblage JSON2Video en cours… (" + (attempt + 1) + "/60)"
+        : "Génération Magic Hour en cours… (" + (attempt + 1) + "/60)";
+    }
+    if (!finished) videoStatus.textContent = "La vidéo prend plus de temps que prévu. Réessaie de vérifier plus tard.";
+  } catch (err) {
+    videoStatus.textContent = "Impossible de créer la vidéo : " + (err.message || "erreur inconnue");
+  } finally {
+    await syncVideoAccess();
+  }
+});
+const button=document.getElementById('generate');
+button.addEventListener('click',()=>{const idea=document.getElementById('idea').value.trim();const result=document.getElementById('result');if(!idea){result.style.display='block';result.textContent='Écris d’abord ton idée pour préparer ton concept.';return;}const format=document.getElementById('format').value;const style=document.getElementById('style').value;result.style.display='block';result.textContent='TON CONCEPT AI CREATOR\n\nIdée : '+idea+'\nStyle : '+style+'\nFormat : '+format+'\n\n1. ACCROCHE (0–3 s)\nCommence par une phrase ou une image qui donne envie de regarder.\n\n2. DÉVELOPPEMENT\nPrésente ton idée en 2 ou 3 scènes courtes, avec un rythme adapté.\n\n3. MOMENT FORT\nAjoute le passage le plus surprenant ou intéressant.\n\n4. CONCLUSION\nTermine par une phrase mémorable et une invitation naturelle à réagir.\n\nConseil : garde chaque scène simple et facile à comprendre.';result.scrollIntoView({behavior:'smooth',block:'nearest'});});
+</script>
+</body></html>

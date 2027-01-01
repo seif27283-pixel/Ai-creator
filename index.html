@@ -34,6 +34,8 @@
 <input id="adultApproval" type="checkbox" style="margin-top:3px">
 <span>Un parent ou responsable a vérifié les éventuels frais et m'autorise à lancer cette génération.</span>
 </label>
+<button class="btn secondary" id="checkConfig" type="button" style="width:100%;margin-bottom:9px">Vérifier gratuitement la configuration</button>
+<p class="note" id="diagnostic-status" aria-live="polite">Ce contrôle ne crée aucune vidéo et ne dépense aucun crédit.</p>
 <button class="btn" id="createVideo" type="button" style="width:100%" disabled>Créer ma vidéo IA</button>
 <p class="note" id="video-status" aria-live="polite">Connecte-toi puis demande l'accord d'un parent avant toute génération.</p>
 <video id="video-preview" controls playsinline style="display:none;width:100%;margin-top:14px;border-radius:12px;background:#111"></video>
@@ -70,6 +72,29 @@ async function refreshAuth() {
 }
 supabaseClient.auth.onAuthStateChange(() => refreshAuth());
 refreshAuth();
+const diagnosticButton = document.getElementById("checkConfig");
+const diagnosticStatus = document.getElementById("diagnostic-status");
+diagnosticButton.addEventListener("click", async () => {
+  diagnosticButton.disabled = true;
+  diagnosticStatus.textContent = "Vérification en cours…";
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) throw new Error("Connecte-toi d'abord avec ton e-mail.");
+    const { data, error } = await supabaseClient.functions.invoke("generate-video", {
+      body: { action: "diagnostics" }
+    });
+    if (error) throw error;
+    if (!data || data.status !== "ok") throw new Error(data?.error || "Réponse de diagnostic invalide.");
+    diagnosticStatus.textContent =
+      "Fonction Supabase : OK\\nMagic Hour : " + (data.magicHourSecretConfigured ? "clé présente" : "clé manquante") +
+      "\\nJSON2Video : " + (data.json2videoSecretConfigured ? "clé présente" : "clé manquante") +
+      "\\nAucun appel payant effectué. Aucun crédit dépensé.";
+  } catch (err) {
+    diagnosticStatus.textContent = "Vérification impossible : " + (err.message || "erreur inconnue");
+  } finally {
+    diagnosticButton.disabled = false;
+  }
+});
 const approval = document.getElementById("adultApproval");
 const createVideoButton = document.getElementById("createVideo");
 const videoStatus = document.getElementById("video-status");

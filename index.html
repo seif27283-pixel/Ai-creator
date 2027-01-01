@@ -17,9 +17,49 @@
 <section class="hero"><span class="pill">✦ TON IMAGINATION, BOOSTÉE PAR L’IA</span><h1>Donne vie à tes idées<span class="gradient">.</span></h1><p>Imagine, prépare et structure tes prochaines vidéos. Transforme une simple idée en concept prêt à créer et à partager.</p><div class="actions"><a class="btn" href="#studio">Commencer gratuitement&nbsp; →</a><a class="btn secondary" href="#fonctions">Découvrir</a></div>
 <div class="preview"><div class="previewtop"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:8px">AI CREATOR · Aperçu</span></div><div class="mock"><div><strong>UNE IDÉE.<br>DES POSSIBILITÉS INFINIES.</strong><small>Ton prochain concept commence ici.</small></div></div></div></section>
 <section class="section" id="fonctions"><div class="eyebrow">FAIS PLUS AVEC TES IDÉES</div><h2>Tout commence par une idée.</h2><p class="sub">Des outils simples pour préparer du contenu clair, original et adapté à tes plateformes préférées.</p><div class="cards"><article class="card"><div class="ico">✍️</div><h3>Scénarios créatifs</h3><p>Structure ton idée avec une accroche, des scènes et une conclusion.</p></article><article class="card"><div class="ico">🎬</div><h3>Formats adaptés</h3><p>Prépare des concepts pour les vidéos verticales, carrées ou horizontales.</p></article><article class="card"><div class="ico">💡</div><h3>Idées originales</h3><p>Débloque ton inspiration et trouve un angle différent pour ton contenu.</p></article></div></section>
-<section class="studio" id="studio"><div class="section"><div class="eyebrow">TON ESPACE CRÉATIF</div><h2>Prépare ta prochaine vidéo</h2><p class="sub">Décris ton idée et obtiens une première structure à retravailler.</p><div class="tool"><label class="field" for="idea">Ton idée de vidéo</label><textarea id="idea" placeholder="Exemple : une vidéo gaming drôle avec un retournement à la fin..."></textarea><div class="two"><div><label class="field" for="format">Format</label><select id="format"><option>Vertical · TikTok / Shorts / Reels</option><option>Horizontal · YouTube</option><option>Carré · Réseaux sociaux</option></select></div><div><label class="field" for="style">Style</label><select id="style"><option>Dynamique</option><option>Cinématique</option><option>Humour</option><option>Gaming</option><option>Éducatif</option></select></div></div><button class="btn" style="width:100%;margin-top:19px" id="generate">Générer mon concept ✨</button><div class="result" id="result" aria-live="polite"></div><p class="note">Cette première version prépare un concept textuel dans ton navigateur. La génération réelle de vidéos par IA sera ajoutée après connexion d’un service spécialisé.</p></div></div></section>
+<section class="studio" id="studio"><div class="section"><div class="eyebrow">TON ESPACE CRÉATIF</div><h2>Prépare ta prochaine vidéo</h2><p class="sub">Décris ton idée et obtiens une première structure à retravailler.</p><div class="tool"><label class="field" for="idea">Ton idée de vidéo</label><textarea id="idea" placeholder="Exemple : une vidéo gaming drôle avec un retournement à la fin..."></textarea><div class="two"><div><label class="field" for="format">Format</label><select id="format"><option>Vertical · TikTok / Shorts / Reels</option><option>Horizontal · YouTube</option><option>Carré · Réseaux sociaux</option></select></div><div><label class="field" for="style">Style</label><select id="style"><option>Dynamique</option><option>Cinématique</option><option>Humour</option><option>Gaming</option><option>Éducatif</option></select></div></div><button class="btn" style="width:100%;margin-top:19px" id="generate">Générer mon concept ✨</button><div class="result" id="result" aria-live="polite"></div>
+<div style="margin-top:22px;padding:17px;border:1px solid var(--line);border-radius:13px;background:#fbfaff">
+<strong>Connexion sécurisée</strong>
+<p class="note">Connecte-toi avec ton adresse e-mail pour préparer l'accès à ton espace vidéo. Un lien de connexion te sera envoyé.</p>
+<label class="field" for="email">Adresse e-mail</label>
+<input class="input" id="email" type="email" autocomplete="email" placeholder="ton@email.com">
+<button class="btn secondary" id="login" type="button" style="width:100%;margin-top:12px">Recevoir mon lien de connexion</button>
+<p class="note" id="auth-status" aria-live="polite">Tu n'es pas connecté.</p>
+<button class="btn secondary" id="logout" type="button" style="display:none;width:100%;margin-top:8px">Se déconnecter</button>
+</div>
+<p class="note">La génération vidéo réelle n'est pas encore activée sur le site. Elle pourra utiliser des crédits ou entraîner des frais : demande l'accord d'un parent ou responsable avant toute activation ou utilisation.</p></div></div></section>
 </main><footer>© 2026 AI CREATOR · Crée avec imagination.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://zbdeqcuismfhibwpbrgd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ys0o4IEEV2aJncljng0r3w_C9g2hZ6l";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const authStatus = document.getElementById("auth-status");
+const loginButton = document.getElementById("login");
+const logoutButton = document.getElementById("logout");
+loginButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  if (!email) { authStatus.textContent = "Entre ton adresse e-mail."; return; }
+  loginButton.disabled = true;
+  authStatus.textContent = "Envoi du lien de connexion...";
+  const { error } = await supabaseClient.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: "https://seif27283-pixel.github.io/Ai-creator/" }
+  });
+  authStatus.textContent = error ? "Erreur : " + error.message : "Lien envoyé ! Ouvre l'e-mail reçu pour te connecter.";
+  loginButton.disabled = false;
+});
+logoutButton.addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+});
+async function refreshAuth() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  authStatus.textContent = session ? "Connecté : " + session.user.email : "Tu n'es pas connecté.";
+  loginButton.style.display = session ? "none" : "block";
+  logoutButton.style.display = session ? "block" : "none";
+}
+supabaseClient.auth.onAuthStateChange(() => refreshAuth());
+refreshAuth();
 const button=document.getElementById('generate');
 button.addEventListener('click',()=>{const idea=document.getElementById('idea').value.trim();const result=document.getElementById('result');if(!idea){result.style.display='block';result.textContent='Écris d’abord ton idée pour préparer ton concept.';return;}const format=document.getElementById('format').value;const style=document.getElementById('style').value;result.style.display='block';result.textContent='TON CONCEPT AI CREATOR\n\nIdée : '+idea+'\nStyle : '+style+'\nFormat : '+format+'\n\n1. ACCROCHE (0–3 s)\nCommence par une phrase ou une image qui donne envie de regarder.\n\n2. DÉVELOPPEMENT\nPrésente ton idée en 2 ou 3 scènes courtes, avec un rythme adapté.\n\n3. MOMENT FORT\nAjoute le passage le plus surprenant ou intéressant.\n\n4. CONCLUSION\nTermine par une phrase mémorable et une invitation naturelle à réagir.\n\nConseil : garde chaque scène simple et facile à comprendre.';result.scrollIntoView({behavior:'smooth',block:'nearest'});});
 </script>
